@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>1 分鐘冰山溝通盲點測試｜薩提亞 × 腦科學神經降頻</title>
+  <meta name="description" content="唔講大道理，答 6 條香港人日常高壓情境題，1 分鐘測出你嘅薩提亞冰山溝通盲點，並免費體驗 30 秒腦波降頻及領取 3 分鐘粵語放鬆語音。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F7F6F3;
+      --surface: #FFFFFF;
+      --surface-subtle: #FBFBFA;
+      --ink: #191B1D;
+      --ink-body: #2F3437;
+      --ink-muted: #787774;
+      --border: #EAEAEA;
+      --border-strong: #D6D5D1;
+      --primary: #111111;
+      --primary-hover: #2C2F32;
+
+      /* Muted spot pastels for Satir 4 stances */
+      --pastel-a-bg: #FBF3DB;
+      --pastel-a-fg: #855800;
+      --pastel-b-bg: #FDEBEC;
+      --pastel-b-fg: #9F2F2D;
+      --pastel-c-bg: #E1F3FE;
+      --pastel-c-fg: #1F6C9F;
+      --pastel-d-bg: #EDF3EC;
+      --pastel-d-fg: #346538;
+
+      --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', Georgia, serif;
+      --font-sans: 'Noto Sans TC', 'PingFang HK', 'Helvetica Neue', 'Microsoft JhengHei', sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+      --radius-card: 10px;
+      --radius-btn: 6px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 56px;
+    }
+
+    /* Subtle dot-grid architectural texture on fixed background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(25, 27, 29, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+    }
+
+    .topbar-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Cards & Views */
+    .view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeUp 480ms var(--ease-out) forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px 26px;
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    /* Pill Tag */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 9999px;
+      padding: 4px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--pastel-c-bg);
+      color: var(--pastel-c-fg);
+    }
+
+    /* Landing Hero */
+    .hero-illustration {
+      margin: 22px 0 24px;
+      padding: 18px 0 12px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      background: var(--surface-subtle);
+      border-radius: 6px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 6vw, 33px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-top: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    .hero-subtitle strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 22px 0 26px;
+    }
+
+    .meta-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .meta-num {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 140ms ease, color 180ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      width: auto;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .trust-strip {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Quiz Screen */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .progress-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .progress-counter strong {
+      color: var(--ink);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      margin-bottom: 26px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: var(--primary);
+      transition: width 320ms var(--ease-out);
+    }
+
+    .q-context {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 4.8vw, 23px);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      cursor: pointer;
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 140ms ease, box-shadow 180ms ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #F4F3EF;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--canvas);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .option-key {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Result Diagnosis Card */
+    .result-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-archetype {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 5.5vw, 29px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-top: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .result-oneliner {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Iceberg Breakdown Bento */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .insight-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: var(--surface-subtle);
+    }
+
+    .insight-box.highlight {
+      background: var(--surface);
+      border-color: var(--border-strong);
+    }
+
+    .insight-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .insight-text {
+      font-size: 14.5px;
+      color: var(--ink-body);
+      line-height: 1.7;
+    }
+
+    .insight-text strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* 4-Dimension Spectrum Bars */
+    .spectrum-block {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .spectrum-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 40px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-name {
+      color: var(--ink-body);
+      font-weight: 500;
+    }
+
+    .bar-track {
+      height: 7px;
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 3px;
+      transition: width 600ms var(--ease-out);
+    }
+
+    .bar-pct {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .share-row {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .share-hint {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .btn-copy {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    /* 30s Brainwave Downshift Breathing Widget */
+    .breath-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 26px 24px;
+      margin-top: 16px;
+    }
+
+    .breath-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .breath-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .breath-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .breath-stage {
+      margin: 22px 0 18px;
+      padding: 28px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .breath-orb-wrap {
+      width: 112px;
+      height: 112px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .breath-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1px dashed var(--border-strong);
+    }
+
+    .breath-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      background: var(--pastel-c-bg);
+      border: 1px solid #B7DDF6;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--pastel-c-fg);
+      transform: scale(1);
+      transition: transform 4000ms cubic-bezier(0.37, 0, 0.63, 1);
+    }
+
+    .breath-orb.inhale {
+      transform: scale(1.42);
+      transition-duration: 4000ms;
+    }
+
+    .breath-orb.hold {
+      transform: scale(1.42);
+      transition-duration: 300ms;
+    }
+
+    .breath-orb.exhale {
+      transform: scale(0.92);
+      transition-duration: 6000ms;
+    }
+
+    .breath-cue {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .breath-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Conversion / CTA Card */
+    .cta-card {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius-card);
+      padding: 28px 24px;
+      margin-top: 16px;
+    }
+
+    .cta-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 10px;
+      line-height: 1.35;
+    }
+
+    .cta-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    .gift-list {
+      list-style: none;
+      margin-bottom: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .gift-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-body);
+    }
+
+    .gift-list svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--ink);
+    }
+
+    /* Course Accordion (L2 / L3 Anti-Gimmick Transparent Preview) */
+    .accordion-wrap {
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 15px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .accordion-icon {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 16px 0 8px;
+      font-size: 13.5px;
+      color: var(--ink-body);
+    }
+
+    .accordion-panel.open {
+      display: block;
+      animation: fadeUp 320ms var(--ease-out) forwards;
+    }
+
+    .tier-mini {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+      margin-bottom: 10px;
+    }
+
+    .tier-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tier-mini-name {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .tier-mini-price {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .tier-mini p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .anti-list {
+      margin: 12px 0 16px;
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.75;
+    }
+
+    .footer-actions {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .disclaimer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms var(--ease-out);
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 18px;
+      }
+      .cta-card, .breath-card {
+        padding: 22px 18px;
+      }
+      .meta-grid {
+        gap: 8px;
+      }
+      .bar-row {
+        grid-template-columns: 78px 1fr 36px;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top Editorial Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2L13 8.5H3L8 2Z" stroke="#191B1D" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M2 10.5H14" stroke="#787774" stroke-width="1.2"/>
+            <path d="M4.5 10.5L8 14.5L11.5 10.5" stroke="#1F6C9F" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Vince 老師・薩提亞 × 腦科學整合</span>
+      </div>
+      <span class="topbar-meta">HK / 粵語版</span>
+    </header>
+
+    <!-- SCREEN 1: INTRO -->
+    <section id="view-intro" class="view active" aria-label="測試介紹">
+      <div class="card">
+        <span class="pill">SATIR ICEBERG × BRAINWAVE · 60S TEST</span>
+        <h1 class="hero-title">壓力一嚟，你就變成邊種人？</h1>
+        <p class="hero-subtitle">
+          1 分鐘測出你嘅<strong>「薩提亞冰山溝通盲點」</strong>——唔講大道理，答 6 條香港人日常情境題，即刻睇清點解成日越講道理越拗撬，並免費體驗 30 秒腦波降頻。
+        </p>
+
+        <!-- Minimalist Continuous-Line Iceberg SVG -->
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 264 112" style="width: 100%; max-width: 264px; height: auto;" fill="none">
+            <!-- Offset muted pastel depth shape under waterline -->
+            <polygon points="78,56 162,56 140,102 98,96" fill="#E1F3FE" />
+            <!-- Waterline -->
+            <line x1="16" y1="54" x2="248" y2="54" stroke="#D6D5D1" stroke-width="1" stroke-dasharray="3 3" />
+            <!-- Above water tip (Behavior) -->
+            <polyline points="80,54 108,16 120,28 130,20 150,54" stroke="#191B1D" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+            <!-- Below water iceberg (Feelings / Yearnings) -->
+            <polyline points="74,54 90,94 122,104 150,88 158,54" stroke="#1F6C9F" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+            <text x="168" y="36" font-family="Noto Sans TC, sans-serif" font-size="11" fill="#787774">表面反應 10%</text>
+            <text x="168" y="80" font-family="Noto Sans TC, sans-serif" font-size="11" fill="#1F6C9F">冰山渴望 90%</text>
+          </svg>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-num">06</span>
+            <span class="meta-label">條日常情境題</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-num">60s</span>
+            <span class="meta-label">即時出診斷卡</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-num">FREE</span>
+            <span class="meta-label">送粵語降頻音</span>
+          </div>
+        </div>
+
+        <button id="btn-start" type="button" class="btn btn-primary">
+          <span>開始 1 分鐘免費測試</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="trust-strip">
+          <span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            100% 科學去神祕化
+          </span>
+          <span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            毋須填電郵註冊
+          </span>
+          <span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            零高壓推銷
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QUIZ QUESTIONS -->
+    <section id="view-quiz" class="view" aria-label="測試題目">
+      <div class="card">
+        <div class="quiz-header">
+          <button id="btn-prev" type="button" class="btn btn-ghost">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>上一題</span>
+          </button>
+          <div class="progress-counter">
+            STEP <strong id="q-current">01</strong> / 06
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div id="q-context" class="q-context">SCENARIO 01</div>
+        <h2 id="q-title" class="q-title"></h2>
+        <div id="options-list" class="options-list" role="radiogroup"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT & PEAK EXPERIENCE & CONVERSION -->
+    <section id="view-result" class="view" aria-label="測試結果">
+      <!-- 1. Shareable Diagnosis Card -->
+      <article class="card" id="diagnosis-card">
+        <div class="result-head">
+          <div>
+            <span id="res-pill" class="pill"></span>
+            <h2 id="res-archetype" class="result-archetype"></h2>
+            <p id="res-oneliner" class="result-oneliner"></p>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <div class="insight-box">
+            <div class="insight-label">01 · 冰山表面反應（別人見到嘅你）</div>
+            <p id="res-surface" class="insight-text"></p>
+          </div>
+          <div class="insight-box highlight">
+            <div class="insight-label">02 · 冰山底層渴望（連你自己都未必察覺）</div>
+            <p id="res-deep" class="insight-text"></p>
+          </div>
+          <div class="insight-box">
+            <div class="insight-label">03 · 今日即用自救一句（先降頻、再溝通）</div>
+            <p id="res-action" class="insight-text"></p>
+          </div>
+        </div>
+
+        <!-- 4-Stance Score Breakdown -->
+        <div class="spectrum-block">
+          <div class="spectrum-title">你嘅高壓應對分佈（4 大薩提亞姿態）</div>
+          <div id="spectrum-bars"></div>
+        </div>
+
+        <div class="share-row">
+          <span class="share-hint">歡迎截圖分享至 IG Story / Threads</span>
+          <button id="btn-copy-result" type="button" class="btn btn-secondary btn-copy">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="5" y="5" width="8.5" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M11 5V3.5C11 2.95 10.55 2.5 10 2.5H3.5C2.95 2.5 2.5 2.95 2.5 3.5V10C2.5 10.55 2.95 11 3.5 11H5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>複製診斷結果</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 2. Built-in 30s Brainwave Downshift Breathing Experience -->
+      <section class="breath-card" aria-label="30秒即時腦波降頻體驗">
+        <span class="pill" style="background: var(--pastel-d-bg); color: var(--pastel-d-fg);">INSTANT SHIFT · 30 秒體感實驗</span>
+        <h3 class="breath-title">唔好齋睇文字——依家即刻試一次神經降頻</h3>
+        <p class="breath-desc">
+          壓力大嗰陣大腦卡喺 High Beta 警報頻道，硬講道理係冇用嘅。跟住下面圓圈做 3 次「長呼氣（吸 4 秒・停 2 秒・呼 6 秒）」，感受肩膀同胸口點樣即刻鬆落嚟。
+        </p>
+
+        <div class="breath-stage">
+          <div class="breath-orb-wrap">
+            <div class="breath-ring-outer"></div>
+            <div id="breath-orb" class="breath-orb">準備</div>
+          </div>
+          <div id="breath-cue" class="breath-cue">準備好就撳下面開始（全程約 36 秒）</div>
+          <div id="breath-sub" class="breath-sub">建議鬆開牙關、垂低雙肩</div>
+        </div>
+
+        <button id="btn-breath" type="button" class="btn btn-secondary">
+          開始 30 秒即時降頻體驗
+        </button>
+      </section>
+
+      <!-- 3. Primary Conversion Block (WhatsApp Lead Capture + Transparent L2/L3 Preview) -->
+      <section class="cta-card" aria-label="領取專屬免費乾貨包">
+        <span class="pill" style="background: var(--pastel-a-bg); color: var(--pastel-a-fg);">FREE GIFT · 免費領取專屬解方</span>
+        <h3 class="cta-title">想知點樣徹底破解你嘅「<span id="cta-type-name"></span>」盲點？</h3>
+        <p class="cta-desc">
+          撳下面按鈕透過 WhatsApp 話我知你嘅測試結果，我即刻免費發晒全套「開聲即用」工具俾你：
+        </p>
+
+        <ul class="gift-list">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>《3 分鐘粵語腦波降頻語音》</strong>：臨訓熄機、吵架前 3 分鐘急救用</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>《薩提亞冰山救命提問 20 句手卡》</strong>（中英對照）：化解伴侶／親子／職場冷戰</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>第 1 節《10 分鐘先導試聽課》</strong>：拆解「點解懂晒道理依然情緒卡死」</span>
+          </li>
+        </ul>
+
+        <a id="btn-whatsapp-gift" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2C4.69 2 2 4.58 2 7.77C2 8.88 2.33 9.91 2.9 10.79L2.2 13.8L5.31 13.09C6.14 13.52 7.04 13.75 8 13.75C11.31 13.75 14 11.17 14 7.98C14 4.79 11.31 2 8 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+          <span>WhatsApp 免費拎語音＋20 句手卡</span>
+        </a>
+
+        <!-- Transparent Course Accordion (Matches 2026-12-13 Approved L2/L3 + 5 Anti-Gimmick Points) -->
+        <div class="accordion-wrap">
+          <button id="btn-accordion" type="button" class="accordion-trigger" aria-expanded="false" aria-controls="course-panel">
+            <span>想系統學習或考取 NGH 國際認證？查看香港創世早鳥班詳情</span>
+            <span id="acc-icon" class="accordion-icon">+</span>
+          </button>
+          <div id="course-panel" class="accordion-panel">
+            <div class="tier-mini">
+              <div class="tier-mini-top">
+                <span class="tier-mini-name">4 週薩提亞冰山 × 腦波降頻實戰陪跑營（線上）</span>
+                <span class="tier-mini-price">創世早鳥 HK$3,600</span>
+              </div>
+              <p>適合自用減壓、改善家庭溝通或海外學員。含 6 節精煉錄播＋每週 1 次 Zoom 真人帶練＋全套音頻及工具卡（標準價 HK$4,800；日後可補差價升讀認證班）。</p>
+            </div>
+            <div class="tier-mini">
+              <div class="tier-mini-top">
+                <span class="tier-mini-name">NGH 國際催眠 × 薩提亞整合實戰認證班（香港）</span>
+                <span class="tier-mini-price">創世早鳥 HK$10,800</span>
+              </div>
+              <p>適合助人者、教練或想建立抗 AI 斜槓技能人士。含全部線上系統理論＋香港線下 2 天小班實戰督導考核＋合規接案起跑包（標準價 HK$13,800–$14,800；美國 NGH 總會發證費另約 USD$105–$150 明碼標清）。</p>
+            </div>
+
+            <ul class="anti-list">
+              <li>拒絕課堂照稿朗讀：理論線上預習，線下 2 日 100% 真人動態實戰與救場。</li>
+              <li>100% 科學去神祕化：零通靈玄學、零逼哭二次創傷、零傳銷義工拉人頭。</li>
+              <li>費用一價透明、絕無課堂高壓推銷，結業後提供督導與復課機制。</li>
+            </ul>
+
+            <a id="btn-whatsapp-course" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              預約 Vince 老師 15 分鐘免費傾計（不硬銷）
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-actions">
+        <button id="btn-restart" type="button" class="btn btn-ghost">重新做一次測試</button>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      合規說明：本測試及相關課程（含美國 NGH 國際催眠師民間專業技能認證與薩提亞冰山溝通模式）僅用於日常壓力管理、神經放鬆、家庭／職場溝通與個人成長進修，不涉及疾病診斷或醫療行為，亦不替代醫療或臨床心理執業資格。
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * ============================================================
+     * VINCE 快速設定區（只需改這裡即可正式上線！）
+     * whatsappNumber 請填含區號嘅純數字，例如香港號碼："85291234567"
+     * （如暫時留空 ""，按鈕會自動打開 WhatsApp 並帶入預填文字讓你選擇聯絡人）
+     * ============================================================
+     */
+    const CONFIG = {
+      whatsappNumber: "85263199314",
+      mentorName: "Vince 老師"
+    };
+
+    const QUESTIONS = [
+      {
+        context: "SCENARIO 01 · 家庭／伴侶日常",
+        title: "伴侶或者屋企人突然黑面、語氣好差，你第一反應係？",
+        options: [
+          { type: "A", text: "即刻諗係咪自己做錯嘢，笑住搵話題氹返佢" },
+          { type: "B", text: "個火即刻上嚟：「你無啦啦發我脾氣做乜先？」" },
+          { type: "C", text: "表面好冷靜同佢分析邊個啱邊個錯，心入面其實好委屈" },
+          { type: "D", text: "唔想拗，即刻碌電話、去洗碗或者轉話題避開" }
+        ]
+      },
+      {
+        context: "SCENARIO 02 · 職場突發壓力",
+        title: "老細／客臨收工先話要改晒成個方案，你通常會點？",
+        options: [
+          { type: "A", text: "就算好唔順氣都講「冇問題」，收工先自己匿埋內耗" },
+          { type: "B", text: "覺得對方唔尊重人，忍唔住語氣好硬咁反駁返佢" },
+          { type: "C", text: "馬上列 1、2、3 點講時間表同規則，完全唔敢講自己好攰" },
+          { type: "D", text: "笑笑口講兩句無聊嘢帶過，但返到屋企完全訓唔著" }
+        ]
+      },
+      {
+        context: "SCENARIO 03 · 深夜情緒內耗",
+        title: "你最常出現嘅「深夜內耗」係邊一種？",
+        options: [
+          { type: "A", text: "不停回帶：「啱啱嗰句係咪講錯？人哋會唔會唔鍾意我？」" },
+          { type: "B", text: "越諗越嬲：「點解永遠得我頂硬上、其他人咁唔生性？」" },
+          { type: "C", text: "個腦好似 CPU 過熱不停開會盤算聽日，好攰但熄唔到機" },
+          { type: "D", text: "唔敢靜落嚟，一定要開住 YouTube／碌手機到眼瞓先敢訓" }
+        ]
+      },
+      {
+        context: "SCENARIO 04 · 親密關係衝突",
+        title: "同最親嘅人意見唔合，通常點收場？",
+        options: [
+          { type: "A", text: "最後都係我讓步算數，但積埋積埋越嚟越唔開心" },
+          { type: "B", text: "講兩句就變咗翻舊帳，贏咗場交但兩個人都唔好受" },
+          { type: "C", text: "講到似法庭辯論，對方反而鬧我「冷血、冇感情」" },
+          { type: "D", text: "講講下突然轉去講食咩／小朋友功課，件事永遠冇解決" }
+        ]
+      },
+      {
+        context: "SCENARIO 05 · 身體神經訊號",
+        title: "壓力爆煲嗰刻，你身體邊度最先「響警報」？",
+        options: [
+          { type: "A", text: "胸口翳住、呼吸好淺，好似成日要睇人眉頭眼額" },
+          { type: "B", text: "肩頸硬到似石頭、牙關咬實、心跳加速" },
+          { type: "C", text: "頭赤、太陽穴扯住緊，成個人繃到似機器咁" },
+          { type: "D", text: "集中唔到精神、腦袋空白，好想即刻逃離現場" }
+        ]
+      },
+      {
+        context: "SCENARIO 06 · 內在真正渴望",
+        title: "如果今晚可以即刻改變一樣嘢，你最想要咩？",
+        options: [
+          { type: "A", text: "識得企硬講「唔好」，同時又唔使驚得罪人" },
+          { type: "B", text: "唔再一急就爆煲，可以溫柔又有力量咁講出需要" },
+          { type: "C", text: "識得幫個腦 5 分鐘「熄機降頻」，唔再樣樣死撐" },
+          { type: "D", text: "唔再逃避衝突，真正同重要嘅人有深度連結" }
+        ]
+      }
+    ];
+
+    const PROFILES = {
+      A: {
+        key: "A",
+        stance: "討好型",
+        tag: "PLACATING · 討好型",
+        archetype: "隱形委屈・好好先生／小姐",
+        oneliner: "你成日照顧晒所有人感受，唯獨忘記咗照顧自己。",
+        pillBg: "#FBF3DB",
+        pillFg: "#855800",
+        barColor: "#D4A43A",
+        surface: "一聞到氣氛唔對路，你會自動切換做「滅火筒」，乜都講「唔緊要、我搞掂」。人哋以為你好相處，其實你個心已經積咗好多講唔出口嘅內傷。",
+        deep: "你唔係冇脾氣，只係冰山底層太驚<strong>「被拒絕、唔再被重視」</strong>。喺高頻 High Beta 警報狀態下，大腦以為「順人意先至安全」，結果越討好越換唔到真正尊重。",
+        action: "下次想反射性答應之前，先慢慢呼一口氣停 5 秒，改講：<strong>「我好重視你，但我需要先睇下自己時間，陣間覆你。」</strong>"
+      },
+      B: {
+        key: "B",
+        stance: "指責型",
+        tag: "BLAMING · 指責型",
+        archetype: "外剛內軟・獨自頂硬上",
+        oneliner: "你語氣越硬，其實心入面越覺得孤獨同冇人幫手。",
+        pillBg: "#FDEBEC",
+        pillFg: "#9F2F2D",
+        barColor: "#C85A56",
+        surface: "壓力一嚟你會本能衝喺最前面、語氣變衝、忍唔住點出邊個做得唔好。外人覺得你強勢甚至兇，其實每次講完重說話，你自己都後悔又攰。",
+        deep: "你唔係鍾意鬧人，只係冰山底層覺得<strong>「冇人真正撐住自己、一鬆手就會失控」</strong>。大腦進入防禦模式時，會用「攻擊」掩蓋心底嘅無力感同渴望被體諒。",
+        action: "感覺個火湧上嚟嗰刻，先放鬆牙關同垂低雙肩，把「你點解成日…」轉做：<strong>「我依家好著急，我好需要你同我一齊諗點算。」</strong>"
+      },
+      C: {
+        key: "C",
+        stance: "超理智型",
+        tag: "SUPER-REASONABLE · 超理智型",
+        archetype: "過熱 CPU・理性裝甲型",
+        oneliner: "你講晒道理又專業，但係夜晚熄唔到機嗰個亦都係你。",
+        pillBg: "#E1F3FE",
+        pillFg: "#1F6C9F",
+        barColor: "#3D88BA",
+        surface: "無論遇上伴侶拗撬定職場危機，你第一時間抽離情緒、用邏輯數據分析對錯。結果工作好掂，但親近嘅人反而覺得你「講道理唔講感情、好似隔咗層玻璃」。",
+        deep: "你唔係冷血，只係冰山底層<strong>用理性做裝甲，保護自己唔會失控同受傷</strong>。長期處於 High Beta 分析模式，令神經系統忘記咗點樣安全咁落返 Alpha 輕鬆頻道。",
+        action: "下次同屋企人傾計，先忍住唔給解決方案，試講一句冰山語言：<strong>「我見到你好攰，唔講邊個啱先，我想聽下你依家咩感受。」</strong>"
+      },
+      D: {
+        key: "D",
+        stance: "打岔型",
+        tag: "IRRELEVANT · 打岔型",
+        archetype: "氣氛組・逃避衝突專家",
+        oneliner: "你用轉話題同忙碌擋住尷尬，但壓力其實一直留喺身體裡面。",
+        pillBg: "#EDF3EC",
+        pillFg: "#346538",
+        barColor: "#538B57",
+        surface: "一有沉重氣氛或者衝突苗頭，你就會下意識轉話題、講笑、行開或者瘋狂碌手機。表面望落好 chill 冇乜所謂，但問題永遠懸喺半空，深夜靜落嚟就會反噬。",
+        deep: "你唔係唔在乎，只係冰山底層<strong>好驚關係破裂、唔知點承受沉重情緒</strong>。當神經系統覺得「留喺現場太危險」，大腦就會自動啟動「抽離／逃跑」開關。",
+        action: "想即刻逃開嗰秒，試下雙腳踩實地板呼氣 6 秒，誠實講一句：<strong>「我依家個腦有啲亂，我想停 10 分鐘抖抖，但陣間我一定返嚟同你傾完佢。」</strong>"
+      }
+    };
+
+    // State
+    let currentIndex = 0;
+    const answers = new Array(QUESTIONS.length).fill(null);
+    let currentResultKey = "C";
+    let breathTimer = null;
+    let isBreathing = false;
+
+    // DOM Elements
+    const viewIntro = document.getElementById("view-intro");
+    const viewQuiz = document.getElementById("view-quiz");
+    const viewResult = document.getElementById("view-result");
+
+    const qCurrentEl = document.getElementById("q-current");
+    const progressFillEl = document.getElementById("progress-fill");
+    const qContextEl = document.getElementById("q-context");
+    const qTitleEl = document.getElementById("q-title");
+    const optionsListEl = document.getElementById("options-list");
+    const btnPrev = document.getElementById("btn-prev");
+
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function switchView(target) {
+      [viewIntro, viewQuiz, viewResult].forEach(v => v.classList.remove("active"));
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion(idx) {
+      const q = QUESTIONS[idx];
+      qCurrentEl.textContent = String(idx + 1).padStart(2, "0");
+      progressFillEl.style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+      qContextEl.textContent = q.context;
+      qTitleEl.textContent = q.title;
+      btnPrev.style.visibility = idx === 0 ? "hidden" : "visible";
+
+      optionsListEl.innerHTML = "";
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (answers[idx] === opt.type ? " selected" : "");
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", answers[idx] === opt.type ? "true" : "false");
+        btn.innerHTML = `
+          <span class="option-key">${opt.type}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => selectAnswer(idx, opt.type, btn));
+        optionsListEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(idx, type, clickedBtn) {
+      answers[idx] = type;
+      Array.from(optionsListEl.children).forEach(el => {
+        el.classList.remove("selected");
+        el.setAttribute("aria-checked", "false");
+      });
+      clickedBtn.classList.add("selected");
+      clickedBtn.setAttribute("aria-checked", "true");
+
+      setTimeout(() => {
+        if (idx < QUESTIONS.length - 1) {
+          currentIndex = idx + 1;
+          renderQuestion(currentIndex);
+        } else {
+          computeAndShowResult();
+        }
+      }, 170);
+    }
+
+    function buildWhatsAppUrl(message) {
+      const encoded = encodeURIComponent(message);
+      const cleanNum = (CONFIG.whatsappNumber || "").replace(/[^0-9]/g, "");
+      return cleanNum
+        ? `https://wa.me/${cleanNum}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+    }
+
+    function computeAndShowResult() {
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      answers.forEach(a => { if (counts[a] !== undefined) counts[a]++; });
+
+      // Find top stance; use Q6 (answers[5]) as tie-breaker since it reflects conscious longing
+      let bestKey = answers[5] || "C";
+      let maxCount = -1;
+      const order = [answers[5], "C", "A", "B", "D"];
+      order.forEach(k => {
+        if (k && counts[k] > maxCount) {
+          maxCount = counts[k];
+          bestKey = k;
+        }
+      });
+
+      currentResultKey = bestKey;
+      const p = PROFILES[bestKey];
+
+      const pillEl = document.getElementById("res-pill");
+      pillEl.textContent = p.tag;
+      pillEl.style.background = p.pillBg;
+      pillEl.style.color = p.pillFg;
+
+      document.getElementById("res-archetype").textContent = p.archetype;
+      document.getElementById("res-oneliner").textContent = p.oneliner;
+      document.getElementById("res-surface").innerHTML = p.surface;
+      document.getElementById("res-deep").innerHTML = p.deep;
+      document.getElementById("res-action").innerHTML = p.action;
+      document.getElementById("cta-type-name").textContent = p.stance;
+
+      // Render 4-stance spectrum
+      const barsContainer = document.getElementById("spectrum-bars");
+      barsContainer.innerHTML = "";
+      ["A", "B", "C", "D"].forEach(k => {
+        const prof = PROFILES[k];
+        const pct = Math.round((counts[k] / QUESTIONS.length) * 100);
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <span class="bar-name">${prof.stance}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="background:${prof.barColor}; width: 0%;" data-target="${pct}%"></div>
+          </div>
+          <span class="bar-pct">${pct}%</span>
+        `;
+        barsContainer.appendChild(row);
+      });
+
+      // Set personalized WhatsApp CTA links
+      const giftMsg = `Hi ${CONFIG.mentorName}！我啱啱做完《1 分鐘冰山溝通盲點測試》，結果係【${p.archetype}（${p.stance}）】。我想免費領取《3 分鐘粵語腦波降頻語音》＋《冰山救命提問 20 句手卡》同第 1 節試聽課！`;
+      document.getElementById("btn-whatsapp-gift").href = buildWhatsAppUrl(giftMsg);
+
+      const courseMsg = `Hi ${CONFIG.mentorName}！我啱啱做完冰山測試（結果：${p.stance}），想預約 15 分鐘免費傾計，了解一下香港《4 週實戰陪跑營》／《NGH 國際認證整合班》創世早鳥名額。`;
+      document.getElementById("btn-whatsapp-course").href = buildWhatsAppUrl(courseMsg);
+
+      resetBreathWidget();
+      switchView(viewResult);
+
+      // Animate spectrum bars after mount
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.querySelectorAll(".bar-fill").forEach(el => {
+            el.style.width = el.getAttribute("data-target");
+          });
+        }, 120);
+      });
+    }
+
+    // 30-Second Guided Brainwave Downshift Breathing Widget (3 cycles: 4s in, 2s hold, 6s out)
+    const orbEl = document.getElementById("breath-orb");
+    const cueEl = document.getElementById("breath-cue");
+    const subEl = document.getElementById("breath-sub");
+    const btnBreath = document.getElementById("btn-breath");
+
+    function resetBreathWidget() {
+      isBreathing = false;
+      clearTimeout(breathTimer);
+      clearInterval(resetBreathWidget._countdown);
+      orbEl.className = "breath-orb";
+      orbEl.textContent = "準備";
+      cueEl.textContent = "準備好就撳下面開始（全程 3 輪・約 36 秒）";
+      subEl.textContent = "建議鬆開牙關、垂低雙肩";
+      btnBreath.textContent = "開始 30 秒即時降頻體驗";
+    }
+
+    function runPhase(label, subText, cssClass, seconds, onDone) {
+      if (!isBreathing) return;
+      orbEl.className = "breath-orb " + cssClass;
+      cueEl.textContent = label;
+      subEl.textContent = subText;
+      let rem = seconds;
+      orbEl.textContent = rem + "s";
+
+      clearInterval(resetBreathWidget._countdown);
+      resetBreathWidget._countdown = setInterval(() => {
+        rem--;
+        if (rem > 0 && isBreathing) {
+          orbEl.textContent = rem + "s";
+        }
+      }, 1000);
+
+      breathTimer = setTimeout(() => {
+        clearInterval(resetBreathWidget._countdown);
+        if (isBreathing) onDone();
+      }, seconds * 1000);
+    }
+
+    function startBreathCycle(round) {
+      if (!isBreathing) return;
+      if (round > 3) {
+        isBreathing = false;
+        orbEl.className = "breath-orb";
+        orbEl.textContent = "完成";
+        cueEl.textContent = "做得好！留意下你而家嘅肩膀同胸口";
+        subEl.textContent = "啱啱嗰 3 次長呼氣，已經開始幫你個腦從 High Beta 降返落 Alpha 放鬆頻道。";
+        btnBreath.textContent = "再試一次降頻呼吸";
+        return;
+      }
+
+      runPhase(`第 ${round} / 3 輪：用鼻慢慢吸氣`, "感覺空氣輕輕入到肚腩", "inhale", 4, () => {
+        runPhase(`第 ${round} / 3 輪：輕輕停留`, "唔使用力，保持放鬆", "hold", 2, () => {
+          runPhase(`第 ${round} / 3 輪：用口慢慢呼氣`, "呼氣嗰陣，將雙肩同眉心一齊鬆落嚟", "exhale", 6, () => {
+            startBreathCycle(round + 1);
+          });
+        });
+      });
+    }
+
+    btnBreath.addEventListener("click", () => {
+      if (isBreathing) {
+        resetBreathWidget();
+      } else {
+        isBreathing = true;
+        btnBreath.textContent = "停止練習";
+        startBreathCycle(1);
+      }
+    });
+
+    // Event Listeners
+    document.getElementById("btn-start").addEventListener("click", () => {
+      currentIndex = 0;
+      renderQuestion(0);
+      switchView(viewQuiz);
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion(currentIndex);
+      }
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      answers.fill(null);
+      currentIndex = 0;
+      resetBreathWidget();
+      switchView(viewIntro);
+    });
+
+    document.getElementById("btn-copy-result").addEventListener("click", async () => {
+      const p = PROFILES[currentResultKey];
+      const text = `我啱啱做完《1 分鐘冰山溝通盲點測試》：\n結果係【${p.archetype}（${p.stance}）】\n「${p.oneliner}」\n#薩提亞冰山 #腦科學減壓 #香港溝通`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製結果文字，可直接貼上分享");
+      } catch (e) {
+        showToast("請直接截圖保存分享");
+      }
+    });
+
+    const btnAcc = document.getElementById("btn-accordion");
+    const accPanel = document.getElementById("course-panel");
+    const accIcon = document.getElementById("acc-icon");
+    btnAcc.addEventListener("click", () => {
+      const isOpen = accPanel.classList.toggle("open");
+      btnAcc.setAttribute("aria-expanded", String(isOpen));
+      accIcon.textContent = isOpen ? "−" : "+";
+    });
+
+    // Desktop keyboard support during quiz (A/B/C/D or 1/2/3/4)
+    document.addEventListener("keydown", (e) => {
+      if (!viewQuiz.classList.contains("active")) return;
+      const map = { "1": 0, "a": 0, "A": 0, "2": 1, "b": 1, "B": 1, "3": 2, "c": 2, "C": 2, "4": 3, "d": 3, "D": 3 };
+      if (map[e.key] !== undefined) {
+        const btns = optionsListEl.querySelectorAll(".option-btn");
+        if (btns[map[e.key]]) btns[map[e.key]].click();
+      }
+    });
+  </script>
+</body>
+</html>
